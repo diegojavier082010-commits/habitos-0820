@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Hábitos · 80/20</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="app-title">Mi día</h1>
+      <span id="todayLabel" class="today-label"></span>
+    </div>
+    <div class="topbar-right">
+      <button id="historyBtn" class="icon-btn" aria-label="Historial" title="Historial">📅</button>
+      <button id="themeBtn" class="icon-btn" aria-label="Cambiar tema" title="Tema">🌙</button>
+      <button id="resetDayBtn" class="icon-btn" aria-label="Reiniciar día" title="Reiniciar día">↺</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. PORCIONES -->
+    <section class="card" id="portionsCard">
+      <div class="card-head">
+        <h2>Porciones (regla de la mano)</h2>
+        <button class="mini-btn" data-action="reset-portions">Reset</button>
+      </div>
+      <div class="portions-grid">
+        <div class="portion" data-portion="protein">
+          <div class="portion-icon">✋</div>
+          <div class="portion-name">Proteína</div>
+          <div class="portion-sub">palma</div>
+          <div class="portion-controls">
+            <button class="round-btn" data-step="-1" aria-label="Restar proteína">−</button>
+            <span class="portion-count" data-count>0</span>
+            <button class="round-btn" data-step="1" aria-label="Sumar proteína">+</button>
+          </div>
+          <div class="portion-goal">Meta: <input type="number" min="0" max="20" data-goal-input /> </div>
+        </div>
+
+        <div class="portion" data-portion="carbs">
+          <div class="portion-icon">👊</div>
+          <div class="portion-name">Carbohidratos</div>
+          <div class="portion-sub">puño</div>
+          <div class="portion-controls">
+            <button class="round-btn" data-step="-1" aria-label="Restar carbohidratos">−</button>
+            <span class="portion-count" data-count>0</span>
+            <button class="round-btn" data-step="1" aria-label="Sumar carbohidratos">+</button>
+          </div>
+          <div class="portion-goal">Meta: <input type="number" min="0" max="20" data-goal-input /> </div>
+        </div>
+
+        <div class="portion" data-portion="veggies">
+          <div class="portion-icon">🥬</div>
+          <div class="portion-name">Vegetales</div>
+          <div class="portion-sub">mano llena</div>
+          <div class="portion-controls">
+            <button class="round-btn" data-step="-1" aria-label="Restar vegetales">−</button>
+            <span class="portion-count" data-count>0</span>
+            <button class="round-btn" data-step="1" aria-label="Sumar vegetales">+</button>
+          </div>
+          <div class="portion-goal">Meta: <input type="number" min="0" max="20" data-goal-input /> </div>
+        </div>
+
+        <div class="portion" data-portion="fats">
+          <div class="portion-icon">👍</div>
+          <div class="portion-name">Grasas</div>
+          <div class="portion-sub">pulgar</div>
+          <div class="portion-controls">
+            <button class="round-btn" data-step="-1" aria-label="Restar grasas">−</button>
+            <span class="portion-count" data-count>0</span>
+            <button class="round-btn" data-step="1" aria-label="Sumar grasas">+</button>
+          </div>
+          <div class="portion-goal">Meta: <input type="number" min="0" max="20" data-goal-input /> </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AGUA -->
+    <section class="card" id="waterCard">
+      <div class="card-head">
+        <h2>Agua</h2>
+        <span class="muted" id="waterUnitLabel">250 ml / unidad</span>
+      </div>
+      <div class="water-display">
+        <div class="water-progress">
+          <div class="water-fill" id="waterFill"></div>
+        </div>
+        <div class="water-info">
+          <span class="water-count" id="waterCount">0</span>
+          <span class="water-goal-text">/ <span id="waterGoalDisplay">8</span> unidades</span>
+        </div>
+      </div>
+      <div class="water-controls">
+        <button class="round-btn big" data-water-step="-1" aria-label="Restar agua">−</button>
+        <button class="round-btn big primary" data-water-step="1" aria-label="Sumar agua">+1</button>
+      </div>
+      <div class="water-config">
+        <label>Meta <input type="number" min="1" max="30" id="waterGoalInput" /> u.</label>
+        <label>Unidad (ml) <input type="number" min="50" max="1000" step="50" id="waterUnitInput" /></label>
+      </div>
+    </section>
+
+    <!-- 3. COMIDAS 80/20 -->
+    <section class="card" id="mealsCard">
+      <div class="card-head">
+        <h2>Comidas · 80/20</h2>
+        <span class="muted" id="ratioLabel">80% / 20%</span>
+      </div>
+      <div class="meals-list" id="mealsList"></div>
+    </section>
+
+    <!-- 4. RUTINA -->
+    <section class="card" id="trainingCard">
+      <div class="card-head">
+        <h2>Rutina & movimiento</h2>
+      </div>
+      <div class="training-block">
+        <div class="training-header">
+          <span>Días de rutina casera (30)</span>
+          <span class="counter-badge" id="routineCount">0/30</span>
+        </div>
+        <div class="routine-days" id="routineDays"></div>
+        <button class="mini-btn" id="routineAllDone">Marcar todo ✓</button>
+      </div>
+      <div class="training-block">
+        <label class="switch-row">
+          <input type="checkbox" id="uniDayToggle" />
+          <span>Clase / Entreno fuerte hoy (no doblar esfuerzo)</span>
+        </label>
+      </div>
+    </section>
+
+    <p class="footer-note">Datos guardados localmente en este dispositivo. Sin cuentas, sin nube.</p>
+  </main>
+
+  <!-- ================= HISTORIAL (overlay) ================= -->
+  <div class="history-overlay" id="historyOverlay" hidden>
+    <div class="history-sheet">
+      <div class="card-head history-head">
+        <h2>Historial</h2>
+        <button class="icon-btn" id="historyCloseBtn" aria-label="Cerrar historial">✕</button>
+      </div>
+
+      <div class="history-nav">
+        <button class="mini-btn" id="historyPrevBtn">← Anterior</button>
+        <button class="mini-btn" id="historyTodayBtn">Hoy</button>
+        <button class="mini-btn" id="historyNextBtn">Siguiente →</button>
+      </div>
+
+      <div class="history-date-label" id="historyDateLabel"></div>
+
+      <div class="history-summary" id="historySummary"></div>
+
+      <div class="history-list" id="historyList"></div>
+
+      <div class="card-head history-head-sub">
+        <h2>Días con registro</h2>
+      </div>
+      <div class="history-days" id="historyDays"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
